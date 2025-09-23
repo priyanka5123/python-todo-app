@@ -1,6 +1,6 @@
 def add_tasks(task):
     tasks.append(task)
-    return "added the task"
+    return f"{task} added."
 
 def view_tasks():
     if len(tasks) == 0:
@@ -8,10 +8,16 @@ def view_tasks():
     else:
         result = ""
         if len(tasks) > 0:
-            for task in tasks:
-                result += f"- {task}\n"
+            for idx,task in enumerate(tasks, start=1):
+                result += f"{idx}. {task}\n"
             return result.strip()
 
+def delete_task(index):
+    try:
+        deleted = tasks.pop(index-1)
+        return f"Deleted task: '{deleted}'"
+    except IndexError:
+        return "Invalid task number."
 
 
 tasks= []
@@ -33,3 +39,10 @@ except Exception as e:
 
 print("\nYour tasks:")
 print(view_tasks())
+
+print("\ndelete task:")
+try:
+    task_number = int(input("Enter task number to delete: "))
+    print(delete_task(task_number))
+except ValueError:
+    print("Enter a valid number.")
